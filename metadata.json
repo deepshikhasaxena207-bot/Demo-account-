@@ -1,0 +1,6 @@
+{
+  "name": "Aurelia Estates",
+  "description": "Premium real estate property dealer showcase for buying, selling, and renting residential, luxury villa, commercial, and plotted properties. Direct Call and WhatsApp enquiry, interactive map, semantic property match, and document analyzer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
