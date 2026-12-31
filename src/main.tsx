@@ -4,36 +4,18 @@ import App from './App.tsx';
 import './index.css';
 
 // Tier 1 Google Maps Platform quota & auth failure listener (Demo Key defense)
-function emitQuotaExceeded() {
-  try {
-    if (typeof CustomEvent === 'function') {
-      window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
-    }
-  } catch {
-    // Ignore on restricted WebViews
-  }
-}
+(window as unknown as { gm_authFailure?: () => void }).gm_authFailure = () => {
+  window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+};
 
-try {
-  (window as unknown as { gm_authFailure?: () => void }).gm_authFailure = emitQuotaExceeded;
-
-  if (typeof console !== 'undefined' && typeof console.error === 'function') {
-    const origError = console.error;
-    console.error = (...args: unknown[]) => {
-      try {
-        origError.apply(console, args);
-      } catch {
-        // Ignore restricted console apply failures on older mobile browsers
-      }
-      const msg = args.map((a) => String(a)).join(' ');
-      if (msg.includes('OverQuotaMapError') || msg.includes('QuotaExceededError')) {
-        emitQuotaExceeded();
-      }
-    };
+const origError = console.error;
+console.error = (...args: unknown[]) => {
+  origError.apply(console, args);
+  const msg = args.map((a) => String(a)).join(' ');
+  if (msg.includes('OverQuotaMapError') || msg.includes('QuotaExceededError')) {
+    window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
   }
-} catch {
-  // Never block initial render on restricted mobile WebViews
-}
+};
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -47,11 +29,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryStat
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    try {
-      console.error('Application render error:', error, info);
-    } catch {
-      // ignore
-    }
+    console.error('Application render error:', error, info);
   }
 
   render() {

@@ -775,7 +775,7 @@ var require_react_dom_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 					fetchPriority: "string" === typeof options.fetchPriority ? options.fetchPriority : void 0
 				});
 			}
-		} else null == options && Internals.d.M(href);
+		} else options ?? Internals.d.M(href);
 	};
 	exports.preload = function(href, options) {
 		if ("string" === typeof href && "object" === typeof options && null !== options && "string" === typeof options.as) {
@@ -1733,7 +1733,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 				}
 				defaultValue = children;
 			}
-			null == defaultValue && (defaultValue = "");
+			defaultValue ??= "";
 			value = defaultValue;
 		}
 		defaultValue = getToStringValue(value);
@@ -3785,10 +3785,10 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 				index: 0
 			})));
 		}
-		null == memoCache && (memoCache = {
+		memoCache ??= {
 			data: [],
 			index: 0
-		});
+		};
 		null === updateQueue && (updateQueue = createFunctionComponentUpdateQueue(), currentlyRenderingFiber.updateQueue = updateQueue);
 		updateQueue.memoCache = memoCache;
 		updateQueue = memoCache.data[memoCache.index];
@@ -9925,7 +9925,7 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		return !1;
 	}
 	function addFragmentHandleToInstance(instance, fragmentInstance) {
-		null == instance.reactFragments && (instance.reactFragments = /* @__PURE__ */ new Set());
+		instance.reactFragments ??= /* @__PURE__ */ new Set();
 		instance.reactFragments.add(fragmentInstance);
 	}
 	function commitNewChildToFragmentInstance(childInstance, fragmentInstance) {
@@ -10473,14 +10473,14 @@ var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((export
 		prior ? prior.parentNode.insertBefore(instance, prior.nextSibling) : (precedence = 9 === root.nodeType ? root.head : root, precedence.insertBefore(instance, precedence.firstChild));
 	}
 	function adoptPreloadPropsForStylesheet(stylesheetProps, preloadProps) {
-		null == stylesheetProps.crossOrigin && (stylesheetProps.crossOrigin = preloadProps.crossOrigin);
-		null == stylesheetProps.referrerPolicy && (stylesheetProps.referrerPolicy = preloadProps.referrerPolicy);
-		null == stylesheetProps.title && (stylesheetProps.title = preloadProps.title);
+		stylesheetProps.crossOrigin ??= preloadProps.crossOrigin;
+		stylesheetProps.referrerPolicy ??= preloadProps.referrerPolicy;
+		stylesheetProps.title ??= preloadProps.title;
 	}
 	function adoptPreloadPropsForScript(scriptProps, preloadProps) {
-		null == scriptProps.crossOrigin && (scriptProps.crossOrigin = preloadProps.crossOrigin);
-		null == scriptProps.referrerPolicy && (scriptProps.referrerPolicy = preloadProps.referrerPolicy);
-		null == scriptProps.integrity && (scriptProps.integrity = preloadProps.integrity);
+		scriptProps.crossOrigin ??= preloadProps.crossOrigin;
+		scriptProps.referrerPolicy ??= preloadProps.referrerPolicy;
+		scriptProps.integrity ??= preloadProps.integrity;
 	}
 	var tagCaches = null;
 	function getHydratableHoistableCache(type, keyAttribute, ownerDocument) {
@@ -12475,8 +12475,7 @@ function HeroSection({ locationQuery, onLocationChange, selectedType, onTypeChan
 		else onStandardSearch();
 	};
 	const handlePickImage = (e) => {
-		var _e$target$files$, _e$target$files;
-		const file = (_e$target$files$ = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0]) !== null && _e$target$files$ !== void 0 ? _e$target$files$ : null;
+		const file = e.target.files?.[0] ?? null;
 		setRefImage(file);
 	};
 	return /* @__PURE__ */ import_jsx_runtime.jsx("section", {
@@ -12676,10 +12675,7 @@ function HeroSection({ locationQuery, onLocationChange, selectedType, onTypeChan
 												"aria-label": "Attach reference photo"
 											}), /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 												type: "button",
-												onClick: () => {
-													var _fileInputRef$current;
-													return (_fileInputRef$current = fileInputRef.current) === null || _fileInputRef$current === void 0 ? void 0 : _fileInputRef$current.click();
-												},
+												onClick: () => fileInputRef.current?.click(),
 												className: "w-full h-11 inline-flex items-center justify-center gap-2 px-3 rounded-md border border-slate-300 bg-white text-xs font-semibold text-[#0B1F3A] hover:border-[#B88E44] transition-colors cursor-pointer",
 												children: [/* @__PURE__ */ import_jsx_runtime.jsx(ImagePlus, {
 													className: "w-4 h-4 text-[#9A7432]",
@@ -12931,13 +12927,12 @@ function PropertyCard({ property, matchPercent, onViewDetails }) {
 }
 // src/components/PropertyDetailModal.tsx
 function PropertyDetailModal({ property, onClose, onEnquireSelect }) {
-	var _property$images$acti;
 	const [activeImageIdx, setActiveImageIdx] = import_react.useState(0);
 	const [imgFailed, setImgFailed] = import_react.useState(false);
 	import_react.useEffect(() => {
 		setActiveImageIdx(0);
 		setImgFailed(false);
-	}, [property === null || property === void 0 ? void 0 : property.id]);
+	}, [property?.id]);
 	import_react.useEffect(() => {
 		if (!property) return;
 		const onKeyDown = (e) => {
@@ -12975,7 +12970,7 @@ function PropertyDetailModal({ property, onClose, onEnquireSelect }) {
 					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: "relative aspect-[16/9] w-full bg-slate-100 overflow-hidden",
 						children: [!imgFailed ? /* @__PURE__ */ import_jsx_runtime.jsx("img", {
-							src: (_property$images$acti = property.images[activeImageIdx]) !== null && _property$images$acti !== void 0 ? _property$images$acti : property.images[0],
+							src: property.images[activeImageIdx] ?? property.images[0],
 							alt: `${property.title} photo ${activeImageIdx + 1}`,
 							referrerPolicy: "no-referrer",
 							onError: () => setImgFailed(true),
@@ -13171,7 +13166,7 @@ function isSafeHttpUrl(url) {
 	try {
 		const parsed = new URL(url);
 		return parsed.protocol === "https:" || parsed.protocol === "http:";
-	} catch (_unused) {
+	} catch {
 		return false;
 	}
 }
@@ -13188,8 +13183,7 @@ function PropertyToolsSection() {
 	const [localityError, setLocalityError] = import_react.useState(null);
 	const [localityResult, setLocalityResult] = import_react.useState(null);
 	const handleFileChange = (e) => {
-		var _e$target$files$, _e$target$files;
-		const file = (_e$target$files$ = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0]) !== null && _e$target$files$ !== void 0 ? _e$target$files$ : null;
+		const file = e.target.files?.[0] ?? null;
 		setSelectedFile(file);
 		setDocError(null);
 	};
@@ -13319,10 +13313,7 @@ function PropertyToolsSection() {
 									}),
 									/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 										type: "button",
-										onClick: () => {
-											var _fileInputRef$current;
-											return (_fileInputRef$current = fileInputRef.current) === null || _fileInputRef$current === void 0 ? void 0 : _fileInputRef$current.click();
-										},
+										onClick: () => fileInputRef.current?.click(),
 										className: "w-full h-full min-h-[112px] border border-dashed border-slate-300 hover:border-[#B88E44] bg-white rounded-lg p-5 flex flex-col items-center justify-center text-center transition-colors cursor-pointer",
 										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Upload, {
 											className: "w-6 h-6 text-[#9A7432] mb-2",
@@ -13909,7 +13900,6 @@ var bootstrap = (bootstrapParams) => {
 	var libraries = /* @__PURE__ */ new Set();
 	var searchParams = new URLSearchParams();
 	var triggerBootstrap = () => bootstrapPromise || (bootstrapPromise = new Promise(async (resolve, reject) => {
-		var _doc$querySelector;
 		await (script = doc.createElement("script"));
 		searchParams.set("libraries", [...libraries] + "");
 		for (bootstrapParamsKey in bootstrapParams) searchParams.set(bootstrapParamsKey.replace(/[A-Z]/g, (g) => "_" + g[0].toLowerCase()), bootstrapParams[bootstrapParamsKey]);
@@ -13917,7 +13907,7 @@ var bootstrap = (bootstrapParams) => {
 		setScriptSrc(script, "https://maps.googleapis.com/maps/api/js?" + searchParams);
 		namespace[PENDING_BOOTSTRAP_KEY] = resolve;
 		script.onerror = () => bootstrapPromise = reject(Error(PRODUCT_NAME + " could not load."));
-		script.nonce = ((_doc$querySelector = doc.querySelector("script[nonce]")) === null || _doc$querySelector === void 0 ? void 0 : _doc$querySelector.nonce) || "";
+		script.nonce = doc.querySelector("script[nonce]")?.nonce || "";
 		doc.head.append(script);
 	}));
 	namespace[IMPORT_API_NAME] ? console.warn(PRODUCT_NAME + " only loads once. Ignoring:", bootstrapParams) : namespace[IMPORT_API_NAME] = (libraryName, ...args) => libraries.add(libraryName) && triggerBootstrap().then(() => namespace[IMPORT_API_NAME](libraryName, ...args));
@@ -13945,8 +13935,7 @@ function setOptions(options) {
 	setOptionsWasCalled_ = true;
 }
 async function importLibrary(libraryName) {
-	var _window;
-	if (!((_window = window) === null || _window === void 0 || (_window = _window.google) === null || _window === void 0 || (_window = _window.maps) === null || _window === void 0 ? void 0 : _window.importLibrary)) throw new Error("google.maps.importLibrary is not installed.");
+	if (!window?.google?.maps?.importLibrary) throw new Error("google.maps.importLibrary is not installed.");
 	return await google.maps.importLibrary(libraryName);
 }
 /**
@@ -13954,8 +13943,7 @@ async function importLibrary(libraryName) {
 * `google.maps.importLibrary` function exists.
 */
 function installImportLibrary_(options) {
-	var _window$google;
-	const importLibraryExists = Boolean((_window$google = window.google) === null || _window$google === void 0 || (_window$google = _window$google.maps) === null || _window$google === void 0 ? void 0 : _window$google.importLibrary);
+	const importLibraryExists = Boolean(window.google?.maps?.importLibrary);
 	if (importLibraryExists) MSG_IMPORT_LIBRARY_EXISTS(options);
 	if (!importLibraryExists) bootstrap(options);
 }
@@ -17139,8 +17127,7 @@ var Rectangle = import_react.forwardRef((props, ref) => {
 });
 Rectangle.displayName = "Rectangle";
 // src/components/PropertyMap.tsx
-var _AIzaSyC_UtduarHz2WV;
-var MAPS_API_KEY = (_AIzaSyC_UtduarHz2WV = "AIzaSyC_UtduarHz2WV8hu2ezgbY0tG0aNPCBPc") !== null && _AIzaSyC_UtduarHz2WV !== void 0 ? _AIzaSyC_UtduarHz2WV : "";
+var MAPS_API_KEY = "AIzaSyC_UtduarHz2WV8hu2ezgbY0tG0aNPCBPc";
 function OfficeMarker() {
 	const [open, setOpen] = import_react.useState(true);
 	const [markerRef, marker] = useAdvancedMarkerRef();
@@ -17262,7 +17249,7 @@ function PropertyMap({ onSelectProperty }) {
 			})]
 		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "w-full h-[380px] sm:h-[420px] bg-slate-100 relative",
-			children: MAPS_API_KEY ? /* @__PURE__ */ import_jsx_runtime.jsx(APIProvider, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(APIProvider, {
 				apiKey: MAPS_API_KEY,
 				libraries: ["marker"],
 				language: "en",
@@ -17284,19 +17271,6 @@ function PropertyMap({ onSelectProperty }) {
 						onSelect: onSelectProperty
 					}, p.id))]
 				})
-			}) : /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-				className: "w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-100 text-slate-700",
-				children: [
-					/* @__PURE__ */ import_jsx_runtime.jsx(MapPin, { className: "w-10 h-10 text-[#9A7432] mb-3" }),
-					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "font-display text-2xl font-semibold text-[#0B1F3A]",
-						children: "Google Maps Unavailable"
-					}),
-					/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-						className: "text-sm text-slate-600 mt-1 max-w-md",
-						children: "A Google Maps API key is not configured in this environment. You can still open the placeholder destination directly using Get Directions above."
-					})
-				]
 			})
 		})]
 	});
@@ -17816,7 +17790,6 @@ function App() {
 		setIsSmartSearching(true);
 		setSmartSearchError(null);
 		try {
-			var _data$matches;
 			const formData = new FormData();
 			if (query.trim()) formData.append("query", query.trim());
 			formData.append("transaction", transaction);
@@ -17829,7 +17802,7 @@ function App() {
 			const data = await res.json();
 			if (!res.ok) throw new Error(data.error || "Could not compute property matches.");
 			const nextScores = {};
-			for (const item of (_data$matches = data.matches) !== null && _data$matches !== void 0 ? _data$matches : []) if (item && typeof item.id === "string" && typeof item.matchPercent === "number") nextScores[item.id] = item.matchPercent;
+			for (const item of data.matches ?? []) if (item && typeof item.id === "string" && typeof item.matchPercent === "number") nextScores[item.id] = item.matchPercent;
 			setSmartScores(nextScores);
 			setSmartMatchLabel(query.trim() ? `"${query.trim()}"${imageFile ? " + reference photo" : ""}` : "Uploaded reference photo");
 			setActiveCategory("all");
@@ -17859,10 +17832,7 @@ function App() {
 		if (selectedType !== "All") list = list.filter((p) => p.type === selectedType);
 		const q = locationQuery.trim().toLowerCase();
 		if (q) list = list.filter((p) => p.location.toLowerCase().includes(q) || p.shortLocation.toLowerCase().includes(q) || p.title.toLowerCase().includes(q) || p.type.toLowerCase().includes(q) || p.shortDescription.toLowerCase().includes(q));
-		if (smartScores) list.sort((a, b) => {
-			var _smartScores$b$id, _smartScores$a$id;
-			return ((_smartScores$b$id = smartScores[b.id]) !== null && _smartScores$b$id !== void 0 ? _smartScores$b$id : 0) - ((_smartScores$a$id = smartScores[a.id]) !== null && _smartScores$a$id !== void 0 ? _smartScores$a$id : 0);
-		});
+		if (smartScores) list.sort((a, b) => (smartScores[b.id] ?? 0) - (smartScores[a.id] ?? 0));
 		return list;
 	}, [
 		activeCategory,
@@ -18032,24 +18002,15 @@ function App() {
 	});
 }
 // src/main.tsx
-function emitQuotaExceeded() {
-	try {
-		if (typeof CustomEvent === "function") window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
-	} catch (_unused) {}
-}
-try {
-	window.gm_authFailure = emitQuotaExceeded;
-	if (typeof console !== "undefined" && typeof console.error === "function") {
-		const origError = console.error;
-		console.error = (...args) => {
-			try {
-				origError.apply(console, args);
-			} catch (_unused2) {}
-			const msg = args.map((a) => String(a)).join(" ");
-			if (msg.includes("OverQuotaMapError") || msg.includes("QuotaExceededError")) emitQuotaExceeded();
-		};
-	}
-} catch (_unused3) {}
+window.gm_authFailure = () => {
+	window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+};
+var origError = console.error;
+console.error = (...args) => {
+	origError.apply(console, args);
+	const msg = args.map((a) => String(a)).join(" ");
+	if (msg.includes("OverQuotaMapError") || msg.includes("QuotaExceededError")) window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+};
 var ErrorBoundary = class extends import_react.Component {
 	constructor(..._args) {
 		super(..._args);
@@ -18059,9 +18020,7 @@ var ErrorBoundary = class extends import_react.Component {
 		return { hasError: true };
 	}
 	componentDidCatch(error, info) {
-		try {
-			console.error("Application render error:", error, info);
-		} catch (_unused4) {}
+		console.error("Application render error:", error, info);
 	}
 	render() {
 		if (this.state.hasError) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
